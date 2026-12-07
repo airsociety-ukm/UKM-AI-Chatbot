@@ -305,9 +305,9 @@
       .chat-launcher {
         position: fixed !important;
         ${isLeft ? "left: 24px !important;" : "right: 24px !important;"}
-        bottom: 24px !important;
-        width: 62px !important;
-        height: 62px !important;
+        bottom: max(24px, env(safe-area-inset-bottom, 24px)) !important;
+        width: 60px !important;
+        height: 60px !important;
         border-radius: 50% !important;
         background: linear-gradient(135deg, #0f223d 0%, #172e4f 100%) !important;
         color: #ffffff !important;
@@ -322,6 +322,7 @@
         padding: 0 !important;
         pointer-events: auto !important;
         user-select: none !important;
+        touch-action: manipulation !important;
       }
 
       .chat-launcher:hover {
@@ -397,11 +398,11 @@
       .chat-window {
         position: fixed !important;
         ${isLeft ? "left: 24px !important;" : "right: 24px !important;"}
-        bottom: 98px !important;
-        width: 410px !important;
+        bottom: 96px !important;
+        width: min(410px, calc(100vw - 32px)) !important;
         max-width: calc(100vw - 32px) !important;
-        height: 610px !important;
-        max-height: calc(100vh - 116px) !important;
+        height: min(610px, calc(100vh - 116px)) !important;
+        height: min(610px, calc(100dvh - 116px)) !important;
         max-height: calc(100dvh - 116px) !important;
         background-color: var(--bg-cream) !important;
         border-radius: var(--radius-lg) !important;
@@ -410,6 +411,7 @@
         display: flex !important;
         flex-direction: column !important;
         overflow: hidden !important;
+        overscroll-behavior: contain !important;
         opacity: 0 !important;
         pointer-events: none !important;
         transform: translateY(18px) scale(0.96) !important;
@@ -440,7 +442,9 @@
       .header-identity {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
+        min-width: 0;
+        flex: 1;
         overflow: hidden;
       }
 
@@ -463,6 +467,8 @@
       }
 
       .header-title-box {
+        min-width: 0;
+        flex: 1;
         overflow: hidden;
       }
 
@@ -484,6 +490,13 @@
         gap: 6px !important;
         margin-top: 2px !important;
         white-space: nowrap !important;
+        overflow: hidden !important;
+      }
+
+      #headerStatusText {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .online-dot {
@@ -513,14 +526,23 @@
         background: rgba(255, 255, 255, 0.12) !important;
         border: 1px solid rgba(255, 255, 255, 0.15) !important;
         color: #ffffff !important;
-        width: 30px !important;
-        height: 30px !important;
-        border-radius: 7px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+        border-radius: 8px !important;
         cursor: pointer !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
+        touch-action: manipulation !important;
         transition: background-color 0.15s ease, transform 0.15s ease !important;
+      }
+
+      .header-btn.rate-btn {
+        width: auto !important;
+        padding: 0 9px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
       }
 
       .header-btn:hover {
@@ -568,8 +590,11 @@
       /* Message Thread Area */
       .chat-messages {
         flex: 1;
+        min-height: 0;
         padding: 16px 14px;
         overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
         scroll-behavior: smooth;
         display: flex;
         flex-direction: column;
@@ -632,6 +657,8 @@
         display: flex;
         flex-direction: column;
         gap: 3px;
+        min-width: 0;
+        max-width: 100%;
       }
 
       /* Bubbles */
@@ -640,6 +667,7 @@
         font-size: 13px;
         line-height: 1.5;
         word-break: break-word;
+        overflow-wrap: anywhere;
         border-radius: var(--radius-md);
       }
 
@@ -1116,8 +1144,43 @@
         text-decoration: underline;
       }
 
-      /* Full Mobile Responsiveness */
-      @media (max-width: 480px) {
+      /* Tablet & Small Laptop Responsiveness */
+      @media (max-width: 1024px) and (min-width: 641px) {
+        .chat-window {
+          ${isLeft ? "left: 18px !important;" : "right: 18px !important;"}
+          bottom: 88px !important;
+          width: min(400px, calc(100vw - 36px)) !important;
+          height: min(580px, calc(100dvh - 108px)) !important;
+          max-height: calc(100dvh - 108px) !important;
+        }
+        .chat-launcher {
+          ${isLeft ? "left: 18px !important;" : "right: 18px !important;"}
+          bottom: max(18px, env(safe-area-inset-bottom, 18px)) !important;
+          width: 56px !important;
+          height: 56px !important;
+        }
+      }
+
+      /* Short Desktop / Mobile Landscape Height Handling */
+      @media (max-height: 560px) and (min-width: 641px) {
+        .chat-window {
+          bottom: 14px !important;
+          height: calc(100dvh - 28px) !important;
+          max-height: calc(100dvh - 28px) !important;
+        }
+        .chat-header {
+          padding: 10px 14px !important;
+        }
+        .chat-footer {
+          padding: 8px 10px !important;
+        }
+        .footer-disclaimer {
+          display: none !important;
+        }
+      }
+
+      /* Full Mobile Responsiveness (Phones & Small Portrait Tablets) */
+      @media (max-width: 640px) {
         .chat-window {
           right: 0 !important;
           left: 0 !important;
@@ -1130,16 +1193,92 @@
           max-height: 100dvh !important;
           border-radius: 0 !important;
           border: none !important;
+          box-shadow: none !important;
+          transform: translateY(16px) !important;
+        }
+        .chat-window.is-open {
+          transform: translateY(0) !important;
         }
         .chat-launcher {
-          right: 18px !important;
-          bottom: 18px !important;
+          ${isLeft ? "left: 16px !important;" : "right: 16px !important;"}
+          bottom: max(16px, env(safe-area-inset-bottom, 16px)) !important;
+          width: 56px !important;
+          height: 56px !important;
         }
         .chat-launcher.is-open {
           display: none !important;
         }
+        .chat-header {
+          padding: max(12px, env(safe-area-inset-top, 12px)) 14px 12px 14px !important;
+          gap: 8px !important;
+        }
+        .header-btn {
+          min-width: 36px !important;
+          height: 36px !important;
+        }
+        .header-btn.rate-btn {
+          padding: 0 10px !important;
+          font-size: 12px !important;
+        }
+        .chat-messages {
+          padding: 14px 12px !important;
+          gap: 11px !important;
+        }
+        .msg-row {
+          max-width: 94% !important;
+        }
+        .msg-bubble {
+          font-size: 14px !important;
+          padding: 11px 13px !important;
+        }
+        .suggestion-chip {
+          padding: 10px 12px !important;
+          font-size: 13px !important;
+          min-height: 40px !important;
+          touch-action: manipulation !important;
+        }
+        .survey-pill-btn {
+          padding: 9px 10px !important;
+          font-size: 12.5px !important;
+          min-height: 38px !important;
+        }
+        .star-item {
+          font-size: 24px !important;
+          padding: 2px !important;
+        }
+        /* 16px input font prevents iOS Safari auto-zoom on focus */
+        .chat-input,
+        .survey-input {
+          font-size: 16px !important;
+        }
+        .send-btn {
+          width: 38px !important;
+          height: 38px !important;
+          border-radius: 9px !important;
+          touch-action: manipulation !important;
+        }
         .chat-footer {
-          padding-bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+          padding: 10px 12px max(12px, env(safe-area-inset-bottom, 12px)) 12px !important;
+        }
+      }
+
+      /* Extra-Small Phones (<= 360px width) */
+      @media (max-width: 360px) {
+        .crest-avatar {
+          width: 32px !important;
+          height: 32px !important;
+        }
+        .header-title-box h3 {
+          font-size: 14px !important;
+        }
+        .header-btn.rate-btn .rate-label {
+          display: none !important;
+        }
+        .msg-avatar {
+          display: none !important;
+        }
+        .typing-indicator {
+          margin-left: 0 !important;
         }
       }
     `;
@@ -1180,7 +1319,7 @@
     const container = document.createElement("div");
     container.innerHTML = `
       <!-- Launcher Button -->
-      <div class="chat-launcher" id="launcherBtn" title="Chat with ${safeBotName}">
+      <div class="chat-launcher" id="launcherBtn" role="button" tabindex="0" aria-label="Open ${safeBotName}" title="Chat with ${safeBotName}">
         <span class="launcher-badge" id="launcherBadge"></span>
         <span class="launcher-icon">${getLogoHtml(config.apiUrl, config.universityName, 38, 38)}</span>
         <span class="launcher-close-icon">${icons.close}</span>
@@ -1203,14 +1342,14 @@
             </div>
           </div>
           <div class="header-actions">
-            <button type="button" class="header-btn" id="rateChatBtn" title="Rate conversation resolution" style="width:auto;padding:0 8px;font-size:11px;font-weight:600;">
-              ★ Rate
+            <button type="button" class="header-btn rate-btn" id="rateChatBtn" title="Rate conversation resolution" aria-label="Rate conversation">
+              ★<span class="rate-label">&nbsp;Rate</span>
             </button>
-            <button type="button" class="header-btn" id="refreshBtn" title="Reset Conversation">
+            <button type="button" class="header-btn" id="refreshBtn" title="Reset Conversation" aria-label="Reset conversation">
               ${icons.refresh}
             </button>
-            <button type="button" class="header-btn" id="minimizeBtn" title="Close / Minimize">
-              ${icons.minimize}
+            <button type="button" class="header-btn" id="minimizeBtn" title="Close / Minimize" aria-label="Close chat">
+              ${icons.close}
             </button>
           </div>
         </div>
@@ -1831,8 +1970,52 @@
 
       } finally {
         isSubmitting = false;
-        try { chatInput.focus(); } catch (_e) { }
+        if (!isMobileViewport()) {
+          try { chatInput.focus(); } catch (_e) { }
+        }
       }
+    }
+
+    let prevHtmlOverflow = null;
+    let prevBodyOverflow = null;
+
+    function isMobileViewport() {
+      return window.innerWidth <= 640;
+    }
+
+    function setBackgroundScrollLock(locked) {
+      try {
+        if (locked && isMobileViewport()) {
+          if (prevHtmlOverflow === null) {
+            prevHtmlOverflow = document.documentElement.style.overflow;
+            prevBodyOverflow = document.body ? document.body.style.overflow : "";
+          }
+          document.documentElement.style.overflow = "hidden";
+          if (document.body) document.body.style.overflow = "hidden";
+        } else if (prevHtmlOverflow !== null) {
+          document.documentElement.style.overflow = prevHtmlOverflow;
+          if (document.body) document.body.style.overflow = prevBodyOverflow || "";
+          prevHtmlOverflow = null;
+          prevBodyOverflow = null;
+        }
+      } catch (_e) { /* safe fallback */ }
+    }
+
+    function syncMobileViewport() {
+      if (isOpen && isMobileViewport() && window.visualViewport) {
+        const vv = window.visualViewport;
+        chatWindow.style.setProperty("height", `${Math.round(vv.height)}px`, "important");
+        chatWindow.style.setProperty("max-height", `${Math.round(vv.height)}px`, "important");
+        chatWindow.style.setProperty("top", `${Math.round(vv.offsetTop)}px`, "important");
+        chatWindow.style.setProperty("bottom", "auto", "important");
+        scrollToBottom();
+      } else {
+        chatWindow.style.removeProperty("height");
+        chatWindow.style.removeProperty("max-height");
+        chatWindow.style.removeProperty("top");
+        chatWindow.style.removeProperty("bottom");
+      }
+      setBackgroundScrollLock(isOpen && isMobileViewport());
     }
 
     // Toggle Chat Window (Ultra-Fast Non-Blocking Opening)
@@ -1842,9 +2025,13 @@
         chatWindow.classList.add("is-open");
         launcherBtn.classList.add("is-open");
         launcherBadge.style.display = "none";
-        setTimeout(() => {
-          try { chatInput.focus(); } catch (_e) { }
-        }, 100);
+        syncMobileViewport();
+        // Auto-focus only on desktop so mobile users can view suggestions before opening keyboard
+        if (!isMobileViewport()) {
+          setTimeout(() => {
+            try { chatInput.focus(); } catch (_e) { }
+          }, 100);
+        }
         scrollToBottom();
 
         // Run connectivity check asynchronously without blocking UI opening
@@ -1857,29 +2044,34 @@
       } else {
         chatWindow.classList.remove("is-open");
         launcherBtn.classList.remove("is-open");
+        syncMobileViewport();
         stopConnectivityMonitor();
       }
     }
 
     // Event Bindings
     launcherBtn.addEventListener("click", () => toggleChat());
+    launcherBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleChat();
+      }
+    });
     minimizeBtn.addEventListener("click", () => toggleChat(false));
     refreshBtn.addEventListener("click", () => showWelcomeState());
     if (rateChatBtn) {
       rateChatBtn.addEventListener("click", () => appendResolutionSurvey());
     }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) toggleChat(false);
+    });
 
-    // Mobile Visual Viewport Handling
+    // Responsive & Mobile Keyboard Visual Viewport Handling
     if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", () => {
-        if (isOpen && window.innerWidth <= 480) {
-          chatWindow.style.height = `${window.visualViewport.height}px`;
-          scrollToBottom();
-        } else if (chatWindow.style.height) {
-          chatWindow.style.height = "";
-        }
-      });
+      window.visualViewport.addEventListener("resize", syncMobileViewport);
+      window.visualViewport.addEventListener("scroll", syncMobileViewport);
     }
+    window.addEventListener("resize", syncMobileViewport);
 
     // Textarea autosize & submit handling
     chatInput.addEventListener("input", function () {
