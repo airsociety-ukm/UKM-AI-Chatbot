@@ -21,6 +21,7 @@ from app.config import (
 )
 from app.models import SourceCitation, ChatResponse
 from app.directory_router import directory_router
+from app.easter_eggs import check_easter_egg
 from app.persona_manager import persona_manager
 
 # Precompiled patterns and constant lookup sets for zero-allocation hot paths
@@ -424,6 +425,10 @@ class RAGEngine:
     def answer_query(self, query: str, history: Optional[List[Any]] = None) -> ChatResponse:
         """Executes conversational RAG pipeline with grounded excerpt and directory fallbacks."""
         clean_query = query.strip()
+
+        easter_egg = check_easter_egg(clean_query)
+        if easter_egg is not None:
+            return easter_egg
 
         retrieved = self.retrieve_context(clean_query)
         relevant_chunks = [c for c in retrieved if c.get("is_relevant") or c["similarity"] >= 0.35]

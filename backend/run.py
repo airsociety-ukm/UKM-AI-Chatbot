@@ -1,12 +1,28 @@
-import uvicorn
 import sys
 from pathlib import Path
+
+# Ensure UTF-8 console output on Windows terminals and redirected logs
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 # Ensure backend root is on sys.path
 backend_path = Path(__file__).resolve().parent
 if str(backend_path) not in sys.path:
     sys.path.insert(0, str(backend_path))
 
+for _mod in ("uvicorn", "fastapi", "pydantic_settings", "chromadb", "openai", "httpx", "pypdf"):
+    try:
+        __import__(_mod)
+    except ModuleNotFoundError as _exc:
+        print(f"\n[ERROR] Missing Python package '{_exc.name}' in interpreter: {sys.executable}")
+        print("        Install dependencies into this interpreter with:")
+        print(f'        "{sys.executable}" -m pip install -r "{backend_path / "requirements.txt"}"\n')
+        sys.exit(1)
+
+import uvicorn
 from app.config import settings
 
 if __name__ == "__main__":
@@ -29,8 +45,9 @@ if __name__ == "__main__":
         print("  [INFO] backend/.env not found — running with built-in defaults.")
         print("         Create backend/.env with GROQ_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY to enable cloud LLMs.\n")
 
-    is_dev = settings.ENVIRONMENT == "development"
+    is_dev = settings.ENVIRONMENT.strip().lower() == "development"
     run_kwargs = {
+        "app_dir": str(backend_path),
         "host": settings.HOST,
         "port": settings.PORT,
         "reload": is_dev,

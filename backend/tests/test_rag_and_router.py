@@ -74,9 +74,13 @@ def test_rag_chunk_ingest_retrieve_delete_and_fallback(isolated_chroma):
         assert resp.model_used == "ukm-vector-grounding-engine"
         assert "45,000" in resp.answer
 
-        # Ensure removed easter-egg strings go through normal RAG/fallback
-        easter = isolated_chroma.answer_query("envy")
-        assert easter.model_used != "protocol-envy-overlord"
+        # Exact-match founder easter eggs trigger cleanly without affecting normal queries
+        envy_resp = isolated_chroma.answer_query("Envy")
+        assert envy_resp.model_used == "protocol-envy-overlord"
+        void_resp = isolated_chroma.answer_query("VOID")
+        assert void_resp.model_used == "protocol-void-commander"
+        normal_void = isolated_chroma.answer_query("void challan")
+        assert normal_void.model_used != "protocol-void-commander"
 
     deleted = isolated_chroma.delete_document("ukm_policy.txt")
     assert deleted == chunks_added
