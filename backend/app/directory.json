@@ -1,0 +1,113 @@
+{
+  "departments": {
+    "fees": {
+      "name": "Treasurer's Office",
+      "location": "Main Campus, Rajana Road, Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "0321-2274792 / (046) 3411191",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "fee", "fees", "tuition", "payment", "challan", "dues", "balance",
+        "installment", "bank challan", "bop", "refund", "late fee", "fine", "billing"
+      ]
+    },
+    "admission": {
+      "name": "Office of the Registrar & Admissions",
+      "location": "Main Admin Block, Rajana Road, Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "0321-2274792",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "portal": "https://admissions.ukm.edu.pk/",
+      "keywords": [
+        "admission", "admissions", "apply", "application", "eligibility",
+        "merit list", "intake", "deadline", "intermediate", "fsc", "ics", "matric",
+        "program", "programs", "bs", "mphil", "ms", "undergraduate", "postgraduate"
+      ]
+    },
+    "transcripts": {
+      "name": "Controller of Examinations Office",
+      "location": "Examination Block, UKM Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "(046) 3411191",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "exam", "examination", "date sheet", "result", "roll number", "admit card",
+        "transcript", "degree", "gpa", "cgpa", "grade", "grades", "marksheet",
+        "clearance", "certificate", "probation"
+      ]
+    },
+    "it_services": {
+      "name": "Directorate of Information Technology / IT Help Desk",
+      "location": "IT Lab Block, UKM",
+      "email": "info@ukm.edu.pk",
+      "phone": "0321-2274792",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "wifi", "wi-fi", "portal", "lms", "email", "login", "password",
+        "technical support", "student account", "internet", "cms", "password reset"
+      ]
+    },
+    "oric": {
+      "name": "Office of Research, Innovation and Commercialization (ORIC)",
+      "location": "ORIC Office, UKM",
+      "email": "info@ukm.edu.pk",
+      "phone": "(046) 3411191",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "research", "innovation", "funding", "startup", "commercialization",
+        "grant", "grants", "incubation", "patents", "publications"
+      ]
+    },
+    "qec": {
+      "name": "Quality Enhancement Cell (QEC)",
+      "location": "QEC Office, UKM",
+      "email": "info@ukm.edu.pk",
+      "phone": "(046) 3411191",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "quality", "feedback", "review", "assessment", "qec",
+        "evaluation", "hec ranking", "accreditation", "curriculum review"
+      ]
+    },
+    "financial_aid": {
+      "name": "Financial Aid & Scholarships Office",
+      "location": "Main Admin Block, UKM Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "0321-2274792",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "scholarship", "scholarships", "financial aid", "hec need based",
+        "ehsaas scholarship", "fee concession", "merit scholarship", "stipend", "kinship"
+      ]
+    },
+    "hostel": {
+      "name": "Student Hostels & Residential Affairs Office",
+      "location": "Hostel Block, UKM Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "0321-2274792",
+      "hours": "Mon-Fri, 8:00 AM - 4:00 PM",
+      "keywords": [
+        "hostel", "dorm", "dorms", "room allocation", "residence", "mess",
+        "boarding", "roommate", "allotment", "hostel dues"
+      ]
+    },
+    "library": {
+      "name": "UKM Central Library",
+      "location": "Library Building, Main Campus, Kamalia",
+      "email": "info@ukm.edu.pk",
+      "phone": "(046) 3411191",
+      "hours": "Mon-Fri, 8:00 AM - 5:00 PM",
+      "keywords": [
+        "library", "book", "books", "borrow", "digital library", "hec digital library",
+        "journals", "study room", "reading hall", "research paper"
+      ]
+    }
+  },
+  "default_fallback": {
+    "name": "UKM Information & Student Facilitation Desk",
+    "location": "Main Campus, Rajana Road, Kamalia",
+    "email": "info@ukm.edu.pk",
+    "phone": "0321-2274792 / (046) 3411191",
+    "hours": "Mon-Fri, 8:00 AM - 4:00 PM"
+  }
+}

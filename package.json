@@ -1,0 +1,13 @@
+{
+  "name": "ukm-ai-assistant",
+  "version": "1.0.0",
+  "description": "University of Kamalia (UKM) AI Chatbot Widget — Production Standalone Bundle",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "build:watch": "node build.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

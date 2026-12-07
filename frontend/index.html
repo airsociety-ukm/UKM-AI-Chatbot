@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Kamalia — AIRS</title>
+  <meta name="description" content="AI chatbot control platform for University of Kamalia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=ukm_center_v7">
+  <link rel="icon" type="image/png" href="/static/logo.png">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="/static/logo.png?v=ukm_center_v7" alt="UKM Crest" class="platform-crest-img">
+        <div class="platform-brand-text">
+          <h2>UKM Intellect</h2>
+          <span>AIRS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Analytics</div>
+        <a class="nav-item active" data-tab="tab-overview">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+          </svg>
+          <span>Resolution & Actions</span>
+          <span class="nav-badge alert" id="sidebarActionCount">0</span>
+        </a>
+        <a class="nav-item" data-tab="tab-telemetry">
+          <svg viewBox="0 0 24 24">
+            <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" />
+          </svg>
+          <span>Live Monitor</span>
+          <span class="nav-badge" id="sidebarLogCount">0</span>
+        </a>
+
+        <div class="nav-section-title">AI Engine</div>
+        <a class="nav-item" data-tab="tab-persona">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a2.5 2.5 0 0 1-5 0 1 1 0 0 1 2 0 .5.5 0 0 0 1 0 1 1 0 0 1 2 0zM15 9.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm-6 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" />
+          </svg>
+          <span>Persona & Tone</span>
+        </a>
+
+        <div class="nav-section-title">Data</div>
+        <a class="nav-item" data-tab="tab-knowledge">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M19 2H6c-1.2 0-2 .8-2 2v16c0 1.2.8 2 2 2h13c1.2 0 2-.8 2-2V4c0-1.2-.8-2-2-2zm-7 18H6V4h6v16zm7 0h-5V4h5v16z" />
+          </svg>
+          <span>Knowledge Base</span>
+          <span class="nav-badge" id="sidebarChunkCount">...</span>
+        </a>
+        <a class="nav-item" data-tab="tab-widget">
+          <svg viewBox="0 0 24 24">
+            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+          </svg>
+          <span>Embed Code</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-status-dot"></span>
+          <span>ChromaDB <strong style="color:var(--navy-primary);">Online</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-wrapper">
+
+      <header class="top-header">
+        <div class="header-title-box">
+          <h1 id="pageHeading">Resolution & Actions</h1>
+          <p id="pageSubheading">Feedback surveys and action tracking</p>
+        </div>
+        <div class="header-actions">
+          <span class="header-chip gold" id="topCsatChip">CSAT: -- / 5.0 ★</span>
+          <button type="button" class="btn-action-primary" id="openChatbotPreviewBtn">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg>
+            Test Chat
+          </button>
+        </div>
+      </header>
+
+      <div class="page-body">
+
+        <!-- TAB 1: RESOLUTION & ACTIONS -->
+        <section id="tab-overview" class="tab-content active">
+
+          <div class="kpi-grid">
+            <div class="kpi-card highlight-gold">
+              <div class="kpi-header">
+                <span class="kpi-title">Resolution Rate</span>
+                <span class="kpi-icon-box green">&#10003;</span>
+              </div>
+              <div class="kpi-value" id="kpiResolutionRate">--%</div>
+              <div class="kpi-subtitle">
+                <span class="kpi-badge up" id="kpiSurveysCount">0 surveys</span>
+              </div>
+            </div>
+
+            <div class="kpi-card highlight-gold">
+              <div class="kpi-header">
+                <span class="kpi-title">CSAT Score</span>
+                <span class="kpi-icon-box gold">&#9733;</span>
+              </div>
+              <div class="kpi-value" id="kpiAvgRating">-- / 5.0</div>
+              <div class="kpi-subtitle">
+                <span class="kpi-badge gold">Post-chat rating</span>
+              </div>
+            </div>
+
+            <div class="kpi-card highlight-alert">
+              <div class="kpi-header">
+                <span class="kpi-title">Unresolved</span>
+                <span class="kpi-icon-box rose">&#9888;</span>
+              </div>
+              <div class="kpi-value" id="kpiPendingActions">0</div>
+              <div class="kpi-subtitle">
+                <span class="kpi-badge alert">Action required</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Knowledge Chunks</span>
+                <span class="kpi-icon-box navy">&#128218;</span>
+              </div>
+              <div class="kpi-value" id="kpiChunksCount">...</div>
+              <div class="kpi-subtitle">
+                <span class="kpi-badge info">Indexed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Queue -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">
+                  <svg viewBox="0 0 24 24" style="fill:var(--accent-rose);width:17px;height:17px;">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                  </svg>
+                  Action Required
+                </div>
+                <div class="panel-desc">Unresolved student inquiries requiring follow-up</div>
+              </div>
+              <button type="button" class="btn-action-outline" id="refreshActionsBtn">&#8635; Refresh</button>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Query</th>
+                    <th>Issue</th>
+                    <th class="text-center">Rating</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="actionsQueueTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:20px;color:var(--text-dim);">No pending items.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Feedback -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Recent Feedback</div>
+                <div class="panel-desc">Student survey results from chat sessions</div>
+              </div>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Query</th>
+                    <th class="text-center">Solved?</th>
+                    <th class="text-center">Rating</th>
+                    <th>Feedback</th>
+                    <th class="text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="feedbackLogsTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:20px;color:var(--text-dim);">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- TAB 2: TELEMETRY -->
+        <section id="tab-telemetry" class="tab-content">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Live Query Stream</div>
+                <div class="panel-desc">Real-time queries, similarity scores, and latency</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <label
+                  style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
+                  <input type="checkbox" id="autoRefreshCheckbox" checked> Auto (3s)
+                </label>
+                <button type="button" class="btn-action-outline" id="manualRefreshLogsBtn">&#8635; Refresh</button>
+                <button type="button" class="btn-action-outline" id="clearLogsBtn">Clear</button>
+              </div>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Query</th>
+                    <th>Outcome</th>
+                    <th>Top Match</th>
+                    <th>Department</th>
+                    <th>Latency</th>
+                  </tr>
+                </thead>
+                <tbody id="telemetryFullLogsTable">
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:24px;color:var(--text-dim);">No queries yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PERSONA -->
+        <section id="tab-persona" class="tab-content">
+
+          <div class="panel-card" style="margin-bottom:18px;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Conversation Tone</div>
+                <div class="panel-desc">How the chatbot communicates with students</div>
+              </div>
+            </div>
+
+            <div class="persona-tone-grid">
+              <div class="tone-card selected" data-tone="empathetic" id="toneCardEmpathetic">
+                <div class="tone-card-check">✓</div>
+                <div class="tone-card-icon">🤝</div>
+                <div class="tone-card-title">Student Advisor</div>
+                <div class="tone-card-desc">Warm, empathetic, step-by-step guidance</div>
+              </div>
+
+              <div class="tone-card" data-tone="academic" id="toneCardAcademic">
+                <div class="tone-card-check">✓</div>
+                <div class="tone-card-icon">🎓</div>
+                <div class="tone-card-title">Academic</div>
+                <div class="tone-card-desc">Formal, scholarly, precise language</div>
+              </div>
+
+              <div class="tone-card" data-tone="concise" id="toneCardConcise">
+                <div class="tone-card-check">✓</div>
+                <div class="tone-card-icon">⚡</div>
+                <div class="tone-card-title">Concise</div>
+                <div class="tone-card-desc">Short bullet points, no preamble</div>
+              </div>
+
+              <div class="tone-card" data-tone="custom" id="toneCardCustom">
+                <div class="tone-card-check">✓</div>
+                <div class="tone-card-icon">🛠️</div>
+                <div class="tone-card-title">Custom</div>
+                <div class="tone-card-desc">Write your own system prompt</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Response Length</div>
+                  <div class="panel-desc">Max output tokens per reply</div>
+                </div>
+              </div>
+              <div class="pill-selector">
+                <button type="button" class="pill-option" data-len="concise" id="lenBtnConcise">Concise (150)</button>
+                <button type="button" class="pill-option active" data-len="balanced" id="lenBtnBalanced">Balanced
+                  (350)</button>
+                <button type="button" class="pill-option" data-len="detailed" id="lenBtnDetailed">Detailed
+                  (700)</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Grounding Strictness</div>
+                  <div class="panel-desc">Hallucination prevention level</div>
+                </div>
+              </div>
+              <div class="pill-selector">
+                <button type="button" class="pill-option active" data-strict="conversational"
+                  id="strictBtnConversational">Conversational (Open &amp; Grounded)</button>
+                <button type="button" class="pill-option" data-strict="guided" id="strictBtnGuided">Guided
+                  Advisor</button>
+                <button type="button" class="pill-option" data-strict="strict"
+                  id="strictBtnStrict">Strict Fact Only</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:18px;">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Greeting & Prompts</div>
+                <div class="panel-desc">Customize the chatbot's messages</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
+              <div class="form-group-modern">
+                <label>Welcome Greeting</label>
+                <input type="text" class="form-input-modern" id="personaGreetingInput"
+                  value="Hello! I'm the UKM Assistant. How can I help you today?">
+              </div>
+              <div class="form-group-modern">
+                <label>Fallback Message</label>
+                <input type="text" class="form-input-modern" id="personaFallbackInput"
+                  value="I don't have enough information to answer that accurately.">
+              </div>
+            </div>
+
+            <div class="form-group-modern" id="customPromptContainer">
+              <label>Custom System Prompt <span style="color:var(--text-dim);font-weight:normal;">(for Custom
+                  tone)</span></label>
+              <textarea class="form-input-modern" id="personaCustomPrompt" rows="3"
+                style="font-family:'JetBrains Mono',monospace;font-size:12px;resize:vertical;"
+                placeholder="Enter custom instructions..."></textarea>
+            </div>
+          </div>
+
+          <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12px;color:var(--text-muted);">Changes apply to all live sessions immediately.</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="personaSaveStatus" style="font-size:11.5px;color:#10b981;"></span>
+              <button type="button" class="btn-action-primary" id="savePersonaBtn" style="padding:9px 18px;">Save
+                Persona</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: KNOWLEDGE BASE -->
+        <section id="tab-knowledge" class="tab-content">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Upload Documents</div>
+                <div class="panel-desc">Add files to the vector knowledge base</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="dropzone-box" id="platformDropzone">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
+                </svg>
+                <h4>Drop Files Here or Click to Browse</h4>
+                <p>Accepts <strong>.pdf</strong>, <strong>.txt</strong>, and <strong>.md</strong> files</p>
+                <input type="file" id="platformFileInput" class="file-input-hidden" accept=".pdf,.txt,.md">
+              </div>
+              <div id="platformUploadAlert"
+                style="display:none;margin-top:12px;padding:10px 14px;border-radius:6px;font-size:12.5px;"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Indexed Documents</div>
+                <div class="panel-desc">Files currently in the vector database</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-action-outline" id="refreshDocsBtn">&#8635; Refresh</button>
+                <button type="button" class="btn-action-outline" id="clearAllDocsBtn" style="color:#e11d48;">Clear
+                  All</button>
+              </div>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Format</th>
+                    <th>Chunks</th>
+                    <th>Storage</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="documentsTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:20px;color:var(--text-dim);">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: WIDGET EMBED -->
+        <section id="tab-widget" class="tab-content">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Widget Configuration</div>
+                <div class="panel-desc">Embed the chatbot on any website</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:14px;margin-bottom:16px;">
+                <div class="form-group-modern" style="grid-column: span 2;">
+                  <label>Public HTTPS Backend URL</label>
+                  <input type="url" id="cfgApiUrl" value="https://ai.ukm.edu.pk" placeholder="https://ai.ukm.edu.pk" class="form-input-modern">
+                </div>
+                <div class="form-group-modern">
+                  <label>University Name</label>
+                  <input type="text" id="cfgUniversityName" value="University of Kamalia" class="form-input-modern">
+                </div>
+                <div class="form-group-modern">
+                  <label>Bot Name</label>
+                  <input type="text" id="cfgBotName" value="UKM Assistant" class="form-input-modern">
+                </div>
+                <div class="form-group-modern">
+                  <label>Theme Color</label>
+                  <input type="color" id="cfgPrimaryColor" value="#0f223d"
+                    style="width:100%;height:36px;background:var(--bg-input);border:1px solid var(--border-app);border-radius:var(--radius-sm);cursor:pointer;padding:2px;">
+                </div>
+                <div class="form-group-modern">
+                  <label>Position</label>
+                  <select id="cfgPosition" class="form-select-modern">
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="code-container">
+                <button type="button" class="copy-button" id="copyEmbedBtn">Copy</button>
+                <pre><code id="generatedEmbedCode">&lt;!-- UKM AI Chatbot Widget (Web Component &amp; Shadow DOM) --&gt;
+&lt;script
+  src="https://ai.ukm.edu.pk/chatbot-widget.min.js"
+  data-api-url="https://ai.ukm.edu.pk"
+  data-site-key="ukm_live_widget_key_2026"
+  data-bot-name="UKM Assistant"
+  data-university-name="University of Kamalia"
+  data-primary-color="#0f223d"
+  data-position="bottom-right"
+  defer&gt;
+&lt;/script&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Platform Script -->
+  <script src="/static/admin.js?v=ukm_center_v8"></script>
+
+  <!-- Widget Live Preview -->
+  <script src="/chatbot-widget.min.js" data-api-url="" data-site-key="ukm_live_widget_key_2026" data-bot-name="UKM Assistant"
+    data-university-name="University of Kamalia" data-primary-color="#0f223d" data-position="bottom-right">
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "act-26c644",
+    "session_id": "manual-admin-entry",
+    "query": "Can graduate students apply for assistantships in Spring?",
+    "rating": 2,
+    "is_resolved": false,
+    "feedback_text": "Student inquired at office, policy unclear",
+    "timestamp": "2026-10-20 23:49:00",
+    "action_taken": true,
+    "action_note": "Updated knowledge base",
+    "action_type": null,
+    "priority": "high",
+    "resolved_at": null
+  },
+  {
+    "id": "fb-001",
+    "session_id": "sess-init-1",
+    "query": "What is the tuition fee and payment deadline for Fall 2026?",
+    "rating": 5,
+    "is_resolved": true,
+    "feedback_text": "Answer was immediate and accurate.",
+    "timestamp": "2026-10-10 18:45:12",
+    "action_taken": true,
+    "action_note": "Verified grounded",
+    "resolved_at": "2026-10-10 18:50:00"
+  },
+  {
+    "id": "fb-002",
+    "session_id": "sess-init-2",
+    "query": "Can transfer students apply for on-campus hostel rooms before August?",
+    "rating": 2,
+    "is_resolved": false,
+    "feedback_text": "Handbook does not specify transfer student hostel priority dates.",
+    "timestamp": "2026-10-10 19:10:45",
+    "action_taken": true,
+    "action_note": "Updated knowledge base",
+    "resolved_at": null
+  },
+  {
+    "id": "fb-003",
+    "session_id": "sess-init-3",
+    "query": "Where do I submit medical leave certificates for missing exam?",
+    "rating": 3,
+    "is_resolved": false,
+    "feedback_text": "Referred to Health Center, but wanted to know if 5 days deadline is strict.",
+    "timestamp": "2026-10-10 19:15:30",
+    "action_taken": true,
+    "action_note": "Updated knowledge base",
+    "resolved_at": null
+  }
+]
