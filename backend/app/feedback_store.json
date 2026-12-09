@@ -1,5 +1,38 @@
 [
   {
+    "id": "61fbc57e",
+    "session_id": "sess_1796805784410_9bcoq",
+    "query": "Based on the official University of Kamalia records, the specific individual serving as the Director of Academics is **not named** in the current university administration files. \n\n* **Role:** The **Director of Academics** (along with the Quality Enhancement Cell) is officially responsible for overseeing academic compliance and quality assurance.\n\nIf you need to contact or find the specific name of the current Director of Academics, I recommend reaching out to the Registrar's Office or the Student Facilitation Desk for assistance!",
+    "rating": 2,
+    "is_resolved": false,
+    "feedback_text": "Student reported unresolved issue",
+    "timestamp": "2026-12-09 15:05:23",
+    "action_taken": false,
+    "action_note": null
+  },
+  {
+    "id": "59e1cfd4",
+    "session_id": "sess_1796805784410_9bcoq",
+    "query": "Hello! I can certainly help you look into that. \n\nHowever, based on the official University of Kamalia records provided in our database, there is no contact information or listing available for a faculty member named \"Sir Usman.\" \n\nIf you need assistance reaching a specific instructor or staff member, I recommend:\n* Contacting the Computer Science department directly.\n* Reaching out to the UKM Student Facilitation Desk at **info@ukm.edu.pk** or **0321-2274792**.\n* Visiting the campus main office during regular office hours (Monday to Friday, **08:00 AM to 04:00 PM**). \n\nLet me know if there's anything else I can help you find!",
+    "rating": 2,
+    "is_resolved": false,
+    "feedback_text": "Student reported unresolved issue",
+    "timestamp": "2026-12-09 14:58:16",
+    "action_taken": false,
+    "action_note": null
+  },
+  {
+    "id": "9fceaf5d",
+    "session_id": "sess_1796807760323_cn06x",
+    "query": "Hello! I'd be happy to help you with that. \n\nThe Head of Department (HOD) for the Computer Science and Information Technology (CS/IT) Department at the University of Kamalia is:\n\n* **Dr. Muhammad Hamid**\n\nLet me know if you need help with anything else around campus!",
+    "rating": 5,
+    "is_resolved": true,
+    "feedback_text": "Problem resolved successfully",
+    "timestamp": "2026-12-09 14:16:16",
+    "action_taken": false,
+    "action_note": null
+  },
+  {
     "id": "act-26c644",
     "session_id": "manual-admin-entry",
     "query": "Can graduate students apply for assistantships in Spring?",

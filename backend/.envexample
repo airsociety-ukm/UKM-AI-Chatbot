@@ -1,0 +1,75 @@
+# =============================================================================
+# University of Kamalia (UKM) AIRS — Environment Configuration
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# LLM Providers (Groq, OpenAI, Gemini, Local LLM)
+# -----------------------------------------------------------------------------
+# LLM_PROVIDER: 'auto' (tries configured providers in LLM_PRIORITY order with failover),
+#               or force a single provider: 'groq', 'openai', 'gemini', 'local'
+LLM_PROVIDER=auto
+LLM_PRIORITY=groq,gemini,openai,local
+LLM_CONNECT_TIMEOUT=3.5
+LLM_REQUEST_TIMEOUT=10.0
+LLM_TOTAL_BUDGET_SECONDS=20.0
+LLM_CIRCUIT_COOLDOWN_SECONDS=45.0
+THREAD_POOL_TOKENS=100
+
+# 1. Groq
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=llama-3.3-70b-versatile
+
+# 2. Google Gemini (OpenAI-compatible endpoint)
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-flash-lite-latest
+
+# 3. OpenAI (or custom OpenAI-compatible endpoint)
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+
+# 4. Local LLM (Ollama / LM Studio / vLLM / llama.cpp OpenAI-compatible server)
+LOCAL_LLM_ENABLED=false
+LOCAL_LLM_BASE_URL=http://localhost:11434/v1
+LOCAL_LLM_API_KEY=ollama
+LOCAL_LLM_MODEL=llama3.2
+
+# -----------------------------------------------------------------------------
+# Server & Environment ('development' or 'production')
+# -----------------------------------------------------------------------------
+ENVIRONMENT=development
+HOST=0.0.0.0
+PORT=8000
+DEBUG=false
+APP_NAME=University of Kamalia AI Assistant (UKM AIRS)
+APP_VERSION=1.0.0
+
+# -----------------------------------------------------------------------------
+# Embeddings & ChromaDB Vector Storage (Local Zero-Cost ONNX)
+# -----------------------------------------------------------------------------
+EMBEDDING_PROVIDER=chroma_default
+EMBEDDING_MODEL=text-embedding-3-small
+CHROMA_PERSIST_DIR=./chroma_db
+COLLECTION_NAME=university_knowledge
+
+# -----------------------------------------------------------------------------
+# Widget Security & Isolation
+# -----------------------------------------------------------------------------
+WIDGET_SITE_KEY=ukm_live_widget_key_2026
+# Allowed origins for https://ukm.edu.pk/ (apex, www, all subdomains) + local Admin Dashboard preview
+ALLOWED_WIDGET_ORIGIN=https://ukm.edu.pk,https://www.ukm.edu.pk,https://*.ukm.edu.pk,http://ukm.edu.pk,http://www.ukm.edu.pk,http://localhost:8000,http://127.0.0.1:8000
+RATE_LIMIT_PER_MINUTE=15
+RATE_LIMIT_BURST_PER_IP=30
+RATE_LIMIT_GLOBAL_PER_MINUTE=300
+# Set TRUST_PROXY_HEADERS=true when behind Cloudflare Tunnel or Nginx so remote users get independent IP rate limits
+TRUST_PROXY_HEADERS=false
+TRUSTED_PROXY_IPS=127.0.0.1,::1
+MAX_PROMPT_LENGTH=1000
+MAX_HISTORY_TURNS=10
+
+# -----------------------------------------------------------------------------
+# RAG & Routing Settings
+# -----------------------------------------------------------------------------
+TOP_K=3
+SIMILARITY_THRESHOLD=0.35
+DIRECTORY_PATH=app/directory.json

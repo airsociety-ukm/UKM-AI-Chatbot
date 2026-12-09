@@ -2,7 +2,7 @@
   "bot_name": "UKM Assistant",
   "university_name": "University of Kamalia",
   "tone": "concise",
-  "response_length": "concise",
+  "response_length": "balanced",
   "strictness": "conversational",
   "custom_system_prompt": "",
   "greeting": "Hello! I'm the UKM Assistant. How can I help you today?",
