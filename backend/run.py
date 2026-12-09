@@ -1,3 +1,5 @@
+
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +27,9 @@ for _mod in ("uvicorn", "fastapi", "pydantic_settings", "chromadb", "openai", "h
 import uvicorn
 from app.config import settings
 
+# Use Render's assigned port, falling back to the configured port locally
+port = int(os.environ.get("PORT", settings.PORT))
+
 if __name__ == "__main__":
     print("\n" + "=" * 78)
     print("  🏛️  UNIVERSITY OF KAMALIA (UKM) — AI STUDENT ASSISTANT PLATFORM (AIRS)")
@@ -35,25 +40,27 @@ if __name__ == "__main__":
     print("  " + "-" * 74)
     print(f"  Starting {settings.APP_NAME} (v{settings.APP_VERSION})")
     print(f"  Environment:         {settings.ENVIRONMENT}")
-    print(f"  Host Endpoint:       http://{settings.HOST}:{settings.PORT}")
-    print(f"  Admin Dashboard:     http://127.0.0.1:{settings.PORT}/admin")
-    print(f"  Interactive Swagger: http://127.0.0.1:{settings.PORT}/docs")
-    print(f"  Standalone Widget:   http://127.0.0.1:{settings.PORT}/chatbot-widget.min.js")
+    print(f"  Host Endpoint:       http://{settings.HOST}:{port}")
+    print(f"  Admin Dashboard:     http://127.0.0.1:{port}/admin")
+    print(f"  Interactive Swagger: http://127.0.0.1:{port}/docs")
+    print(f"  Standalone Widget:   http://127.0.0.1:{port}/chatbot-widget.min.js")
     print("=" * 78 + "\n")
 
     if not (backend_path / ".env").exists():
         print("  [INFO] backend/.env not found — running with built-in defaults.")
-        print("         Create backend/.env with GROQ_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY to enable cloud LLMs.\n")
+        print("         Configure cloud LLM API keys in your deployment environment.\n")
 
     is_dev = settings.ENVIRONMENT.strip().lower() == "development"
+
     run_kwargs = {
         "app_dir": str(backend_path),
         "host": settings.HOST,
-        "port": settings.PORT,
+        "port": port,
         "reload": is_dev,
         "backlog": 2048,
         "timeout_keep_alive": 30,
     }
+
     if is_dev:
         run_kwargs["reload_dirs"] = [str(backend_path / "app")]
         run_kwargs["reload_excludes"] = ["*.json", "*.tmp", "*.sqlite3*"]
